@@ -28,7 +28,7 @@ export function HomePage({ onTripCreate }: HomePageProps) {
     startDate: '',
     endDate: '',
     interests: [] as string[],
-    budget: 'moderate' as const,
+    budget: 'moderate' as 'budget' | 'moderate' | 'luxury',
     travelers: '2',
   })
   const [error, setError] = useState('')

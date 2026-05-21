@@ -80,7 +80,7 @@ export async function generateItineraryTips(
     }
 
     const data = await response.json()
-    const text = data.content[0].text.trim()
+    const text: string = data.content[0].text.trim()
     return text.split('\n').filter((line) => line.trim().length > 0)
   } catch (error) {
     console.error('[v0] Tips generation error:', error)
