@@ -1,0 +1,248 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Soft Funky Maximalism Utilities */
+@layer components {
+  /* Soft Shadows */
+  .shadow-soft {
+    box-shadow: 0 8px 32px rgba(255, 107, 157, 0.15);
+  }
+
+  .shadow-soft-sm {
+    box-shadow: 0 4px 16px rgba(255, 107, 157, 0.3);
+  }
+
+  .shadow-soft-focus {
+    box-shadow: 0 0 0 3px #FFB5C8;
+  }
+
+  /* Soft Card */
+  .card-soft {
+    @apply bg-white p-6 transition-all;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(255, 107, 157, 0.15);
+  }
+
+  .card-soft:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(255, 107, 157, 0.2);
+  }
+
+  /* Soft Buttons */
+  .btn-soft {
+    @apply px-8 py-3 font-bold text-white transition-all;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #FFB5C8 0%, #FF6B9D 100%);
+    box-shadow: 0 4px 16px rgba(255, 107, 157, 0.3);
+  }
+
+  .btn-soft:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+  }
+
+  .btn-soft-secondary {
+    @apply px-8 py-3 font-bold text-white transition-all;
+    border-radius: 50px;
+    background-color: #2D2D2D;
+    box-shadow: 0 4px 16px rgba(45, 45, 45, 0.2);
+  }
+
+  .btn-soft-secondary:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Soft Input */
+  .input-soft {
+    @apply p-3 transition-all;
+    background-color: #FFF5F0;
+    border: 2px solid #FFB5C8;
+    border-radius: 16px;
+    color: #2D2D2D;
+  }
+
+  .input-soft::placeholder {
+    color: #C9A8B8;
+  }
+
+  .input-soft:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px #FFB5C8;
+  }
+
+  /* Soft Tags */
+  .tag-soft {
+    @apply px-4 py-2 transition-all;
+    background-color: #FFE4EE;
+    color: #FF6B9D;
+    border: 2px solid #FFB5C8;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .tag-soft:hover {
+    transform: scale(1.05);
+  }
+
+  .tag-soft.selected {
+    background-color: #FFB5C8;
+    color: #FFFFFF;
+    border-color: #FF6B9D;
+  }
+}
+
+:root {
+  /* Soft Funky Maximalism Color Palette */
+  --background: #FFF5F0;
+  --foreground: #2D2D2D;
+  --card: #ffffff;
+  --card-foreground: #2D2D2D;
+  --popover: #ffffff;
+  --popover-foreground: #2D2D2D;
+  --primary: #FFB5C8;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FFE4EE;
+  --secondary-foreground: #FF6B9D;
+  --accent: #FF6B9D;
+  --accent-foreground: #FFFFFF;
+  --soft-pink: #FFB5C8;
+  --hot-pink: #FF6B9D;
+  --blush: #FFE4EE;
+  --muted-text: #8B7B8B;
+  --muted: #FFE4EE;
+  --muted-foreground: #8B7B8B;
+  --destructive: #FF6B9D;
+  --destructive-foreground: #ffffff;
+  --border: #FFB5C8;
+  --input: #FFB5C8;
+  --ring: #FFB5C8;
+  --chart-1: #FFB5C8;
+  --chart-2: #FF6B9D;
+  --chart-3: #FFE4EE;
+  --chart-4: #C9A8B8;
+  --chart-5: #FFFFFF;
+  --radius: 24px;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #2D2D2D;
+  --sidebar-primary: #FFB5C8;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FF6B9D;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #FFB5C8;
+  --sidebar-ring: #FF6B9D;
+  --shadow-x: 0px;
+  --shadow-y: 8px;
+  --shadow-blur: 32px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.15;
+  --shadow-color: #FF6B9D;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #333333;
+  --card-foreground: #ffffff;
+  --popover: #333333;
+  --popover-foreground: #ffffff;
+  --primary: #ff6666;
+  --primary-foreground: #000000;
+  --secondary: #ffff33;
+  --secondary-foreground: #000000;
+  --muted: #333333;
+  --muted-foreground: #cccccc;
+  --accent: #3399ff;
+  --accent-foreground: #000000;
+  --destructive: #ffffff;
+  --destructive-foreground: #000000;
+  --border: #ffffff;
+  --input: #ffffff;
+  --ring: #ff6666;
+  --chart-1: #ff6666;
+  --chart-2: #ffff33;
+  --chart-3: #3399ff;
+  --chart-4: #33cc33;
+  --chart-5: #cc33cc;
+  --sidebar: #000000;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ff6666;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #3399ff;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #ffffff;
+  --sidebar-ring: #ff6666;
+  --shadow-x: 4px;
+  --shadow-y: 4px;
+  --shadow-blur: 0px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 1;
+  --shadow-color: #000000;
+}
+
+@theme inline {
+  --font-sans: 'DM Sans', 'DM Sans Fallback';
+  --font-mono: 'Space Mono', 'Space Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-serif: 'Source Serif 4', 'Source Serif 4 Fallback';
+  /* computed shadow variables below - do not modify */
+  --shadow-2xs: var(--shadow-x) var(--shadow-y) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+  --shadow-xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+  --shadow-sm: var(--shadow-x) var(--shadow-y) calc(var(--shadow-blur) * 1.5) var(--shadow-spread) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+  --shadow-md: calc(var(--shadow-x) * 2) calc(var(--shadow-y) * 2) calc(var(--shadow-blur) * 3) calc(var(--shadow-spread) - 1px) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+  --shadow-lg: calc(var(--shadow-x) * 4) calc(var(--shadow-y) * 4) calc(var(--shadow-blur) * 5) calc(var(--shadow-spread) - 3px) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+  --shadow-xl: calc(var(--shadow-x) * 6) calc(var(--shadow-y) * 6) calc(var(--shadow-blur) * 7) calc(var(--shadow-spread) - 5px) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+  --shadow-2xl: calc(var(--shadow-x) * 8) calc(var(--shadow-y) * 8) calc(max(0px, var(--shadow-blur) * 9 - 8px)) calc(var(--shadow-spread) - 12px) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 250%), transparent);
+  --shadow: var(--shadow-md);
+  --color-shadow-color: var(--shadow-color);
+  --shadow-opacity: var(--shadow-opacity);
+  --shadow-spread: var(--shadow-spread);
+  --shadow-blur: var(--shadow-blur);
+  --shadow-y: var(--shadow-y);
+  --shadow-x: var(--shadow-x);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
